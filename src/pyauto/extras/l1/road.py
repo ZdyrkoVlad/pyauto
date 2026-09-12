@@ -40,11 +40,11 @@ with l1_core:
                 geom_e = geo.Geometry()
                 entity.hasGeometry = [geom_e]
                 if offset > 0:
-                    lane_left = left.parallel_offset(offset).coords
+                    lane_left = reversed(left.parallel_offset(offset).coords)
                 else:
                     lane_left = reversed(left.coords)
                 offset += ele[1] * road_width
-                lane_right = reversed(left.parallel_offset(offset).coords)
+                lane_right = left.parallel_offset(offset).coords
                 geom_e.asWKT = [Polygon(list(lane_right) + list(lane_left)).wkt]
                 entity.has_length = self.has_length
                 entity.has_width = offset - prev_offset
